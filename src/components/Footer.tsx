@@ -1,78 +1,29 @@
-import { Link, useLocation } from 'react-router-dom'
 import { Lock, ShieldCheck } from 'lucide-react'
 import { useCommunity } from '../context/CommunityContext'
 import { LUMINARA_SERVER } from '../data/luminara'
-import { CrewmateIcon, LighthouseIcon } from './Icons'
+import { CrewmateIcon } from './Icons'
 
 export function Footer() {
   const { openInviteModal } = useCommunity()
-  const { pathname } = useLocation()
-  const isLuminara = pathname.startsWith('/luminara')
 
   return (
-    <footer
-      className={`mt-20 border-t transition-colors ${
-        isLuminara
-          ? 'border-amber-300/15 bg-black/45'
-          : 'border-white/10 bg-slate-950/60'
-      }`}
-    >
+    <footer className="mt-20 border-t border-white/10 bg-slate-950/60 transition-colors">
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-        <div className="grid gap-10 md:grid-cols-3">
+        <div className="grid gap-10 md:grid-cols-2">
           {/* Brand summary */}
           <div>
             <div className="flex items-center gap-2.5">
-              <span
-                className={`flex h-9 w-9 items-center justify-center rounded-xl border ${
-                  isLuminara
-                    ? 'border-amber-300/30 bg-amber-400/15 text-amber-200'
-                    : 'border-cyan-400/25 bg-cyan-400/10 text-cyan-300'
-                }`}
-              >
-                {isLuminara ? (
-                  <LighthouseIcon className="h-5 w-5" />
-                ) : (
-                  <CrewmateIcon className="h-5 w-5" />
-                )}
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-cyan-400/25 bg-cyan-400/10 text-cyan-300">
+                <CrewmateIcon className="h-5 w-5" />
               </span>
               <span className="font-display text-lg font-bold tracking-wide text-white">
                 AmigUs
               </span>
             </div>
-            <p className="mt-3 text-sm leading-relaxed text-slate-400">
-              Nacimos en un lobby de Among Us entre risas y sospechas; hoy somos una comunidad
-              privada multigaming con humor propio, noches de Pan y Circus y nuestro mundo en
-              Luminara MC.
+            <p className="mt-3 max-w-md text-sm leading-relaxed text-slate-400">
+              Si quieres pasar el tiempo, divertirte, pasarla bien, y conocer personas este es tu
+              lugar ideal, dale la oportunidad a esta hermosa comunidad.
             </p>
-          </div>
-
-          {/* Navigation */}
-          <div>
-            <h3 className="font-display text-xs font-semibold tracking-widest text-slate-300 uppercase">
-              Secciones de la Nave
-            </h3>
-            <ul className="mt-3 space-y-2 text-sm text-slate-400">
-              <li>
-                <Link to="/" className="transition hover:text-cyan-300">
-                  Inicio — Base Espacial
-                </Link>
-              </li>
-              <li>
-                <Link to="/juegos" className="transition hover:text-cyan-300">
-                  Pan y Circus — Catálogo de Juegos
-                </Link>
-              </li>
-              <li>
-                <Link to="/luminara" className="transition hover:text-amber-300">
-                  Luminara MC — Portal del Faro
-                </Link>
-              </li>
-              <li>
-                <Link to="/fundadores" className="transition hover:text-purple-300">
-                  El Alto Mando — Concilio & Admins
-                </Link>
-              </li>
-            </ul>
           </div>
 
           {/* Access & Luminara quick info */}
@@ -103,7 +54,7 @@ export function Footer() {
         </div>
 
         <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-slate-500 sm:flex-row">
-          <p>© {new Date().getFullYear()} Comunidad AmigUs · El Tribunal, Chismesito & Pan y Circus.</p>
+          <p>© {new Date().getFullYear()} Comunidad AmigUs · Among Us & Luminara MC.</p>
           <p className="font-mono-tech text-[11px] text-slate-500">
             LISTO PARA ZENTEXNODE · SURVIVAL CROSSPLAY
           </p>

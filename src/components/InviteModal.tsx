@@ -1,12 +1,10 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
 import {
   Check,
   ChefHat,
   Copy,
   Crown,
   Lock,
-  MessageSquareHeart,
   ShieldCheck,
   Users,
   X,
@@ -196,23 +194,13 @@ export function InviteModal() {
           </div>
         </div>
 
-        {/* Footer note & link */}
-        <div className="mt-6 flex flex-col items-start justify-between gap-3 rounded-2xl border border-emerald-400/20 bg-emerald-500/10 p-4 sm:flex-row sm:items-center">
-          <div className="flex items-start gap-2.5 text-xs text-emerald-100/90">
-            <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-300" />
-            <span>
-              Regla de oro de la nave: respeto mutuo, cero toxicidad y muchas ganas de pasarla bien
-              en El Tribunal y Luminara MC.
-            </span>
-          </div>
-          <Link
-            to="/fundadores"
-            onClick={closeInviteModal}
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-white/20 bg-slate-950/60 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-slate-900"
-          >
-            <MessageSquareHeart className="h-3.5 w-3.5 text-purple-300" />
-            Ver fichas del Alto Mando
-          </Link>
+        {/* Footer note */}
+        <div className="mt-6 flex items-start gap-2.5 rounded-2xl border border-emerald-400/20 bg-emerald-500/10 p-4 text-xs text-emerald-100/90">
+          <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-300" />
+          <span>
+            Regla de oro de la nave: respeto mutuo, cero toxicidad y muchas ganas de pasarla bien en
+            Among Us y Luminara MC.
+          </span>
         </div>
       </div>
     </div>

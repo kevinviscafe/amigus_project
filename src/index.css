@@ -97,6 +97,24 @@
   animation: emberRise 7s ease-in-out infinite;
 }
 
+/* === CHRISTMAS TOUCHES (easy to remove) === */
+@keyframes snowfall {
+  0% {
+    transform: translateY(-10vh) translateX(0px);
+  }
+  50% {
+    transform: translateY(50vh) translateX(14px);
+  }
+  100% {
+    transform: translateY(108vh) translateX(-10px);
+  }
+}
+
+.animate-snowfall {
+  animation: snowfall 12s linear infinite;
+}
+/* === END CHRISTMAS TOUCHES === */
+
 /* Custom glass panels */
 .glass-panel {
   background: linear-gradient(
