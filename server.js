@@ -1,11 +1,14 @@
+import { spawnSync } from 'node:child_process'
 import crypto from 'node:crypto'
 import fs from 'node:fs'
+import { createRequire } from 'node:module'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import express from 'express'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
+const require = createRequire(import.meta.url)
 
 const PORT = Number(process.env.PORT) || 3001
 const ADMIN_PIN = process.env.ADMIN_PIN || 'AMIGUS2026'
@@ -226,6 +229,25 @@ app.get('/api/intercambio/boleto/:token', (req, res) => {
   return res.json(response)
 })
 
+// Auto-build dist/ in production if missing (e.g. hosts that only run `npm install` + `npm start`)
+const distIndex = path.join(DIST_DIR, 'index.html')
+if (process.env.NODE_ENV === 'production' || !fs.existsSync(distIndex)) {
+  if (!fs.existsSync(distIndex)) {
+    console.log('[AmigUs] No se encontró dist/index.html. Compilando build de producción...')
+    const vitePkgPath = require.resolve('vite/package.json')
+    const vitePkg = require(vitePkgPath)
+    const viteBinRel = typeof vitePkg.bin === 'string' ? vitePkg.bin : vitePkg.bin.vite
+    const viteBin = path.resolve(path.dirname(vitePkgPath), viteBinRel)
+    const buildResult = spawnSync(process.execPath, [viteBin, 'build'], {
+      cwd: __dirname,
+      stdio: 'inherit',
+    })
+    if (buildResult.status !== 0) {
+      console.error('[AmigUs] Error al compilar la build de producción.')
+    }
+  }
+}
+
 // Serve Vite production build if dist/ exists
 if (fs.existsSync(DIST_DIR)) {
   app.use(express.static(DIST_DIR))
@@ -237,6 +259,6 @@ if (fs.existsSync(DIST_DIR)) {
   })
 }
 
-app.listen(PORT, () => {
-  console.log(`AmigUs server running on http://localhost:${PORT}`)
+app.listen(PORT, '0.0.0.0', () => {
+  console.log(`AmigUs server running on http://0.0.0.0:${PORT}`)
 })
