@@ -513,7 +513,7 @@ export function IntercambioPage() {
                     type="password"
                     value={pinInput}
                     onChange={(e) => setPinInput(e.target.value)}
-                    placeholder="Ingresa el PIN (ej. AMIGUS2026)"
+                    placeholder="Ingresa el PIN de organizador"
                     className="mt-2 w-full rounded-2xl border border-amber-300/20 bg-black/70 px-4 py-3 text-sm text-white placeholder-stone-500 outline-none focus:border-amber-300/60"
                   />
                 </div>
