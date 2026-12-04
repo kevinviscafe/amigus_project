@@ -65,8 +65,20 @@ export function IntercambioPage() {
       const res = await fetch('/api/intercambio/estado')
       if (!res.ok) throw new Error('No se pudo cargar el estado')
       const data = await res.json()
+      const lista: string[] = Array.isArray(data.participantes) ? data.participantes : []
       setEstado(data.estado)
-      setParticipantes(Array.isArray(data.participantes) ? data.participantes : [])
+      setParticipantes(lista)
+      setSavedTicket((current) => {
+        if (!current) return null
+        const stillExists = lista.some(
+          (p) => p.toLowerCase() === current.nombre.toLowerCase()
+        )
+        if (!stillExists) {
+          localStorage.removeItem(STORAGE_KEY)
+          return null
+        }
+        return current
+      })
     } catch {
       // Keep current state if transient error
     } finally {
