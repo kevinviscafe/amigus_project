@@ -4,7 +4,6 @@ import {
   ChefHat,
   Copy,
   Crown,
-  Lock,
   ShieldCheck,
   Users,
   X,
@@ -80,13 +79,9 @@ export function InviteModal() {
             <DiscordIcon className="h-6 w-6" />
           </div>
           <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-rose-400/30 bg-rose-500/15 px-2.5 py-0.5 font-mono-tech text-[11px] font-semibold text-rose-200">
-              <Lock className="h-3 w-3" />
-              ACCESO PRIVADO · SOLO POR INVITACIÓN
-            </span>
             <h2
               id="invite-modal-title"
-              className="font-display mt-2 text-2xl font-bold text-white"
+              className="font-display text-xl font-bold text-white sm:text-2xl"
             >
               Solicitar Acceso al Discord de AmigUs
             </h2>
